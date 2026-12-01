@@ -1,0 +1,133 @@
+"""Collect published readings. Python standard library only; no API keys."""
+import datetime as dt
+import html
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'docs/data/reservoirs.json'
+SEW = 'https://www.southeastwater.co.uk/about/locations/reservoir-levels/'
+ITEM = 'e1c32be0b2364924b24403e80f95904d'
+SW = 'https://www.arcgis.com/home/item.html?id=' + ITEM
+CATALOG = [
+ ('arlington', 'Arlington', 'East Sussex', 'sew'),
+ ('darwell', 'Darwell', 'East Sussex', 'sw'),
+ ('powdermill', 'Powdermill', 'East Sussex', 'sw'),
+ ('bewl', 'Bewl Water', 'Kent / East Sussex border', 'sw'),
+ ('ardingly', 'Ardingly', 'Nearby · West Sussex', 'sew'),
+ ('weirwood', 'Weir Wood', 'Nearby · regional context', 'sw'),
+]
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'SussexReservoirDashboard/1.0 (public reservoir data)'})
+    with urllib.request.urlopen(req, timeout=40) as response:
+        return response.read().decode('utf-8')
+
+def point(date, value, today=None):
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    parsed = dt.date.fromisoformat(date)
+    value = float(value)
+    if not math.isfinite(value) or not 0 <= value <= 110:
+        raise ValueError('Invalid storage percentage')
+    if parsed > today or parsed.year < 2000:
+        raise ValueError('Invalid measurement date')
+    return {'date': date, 'percent': value}
+
+def parse_sew(raw):
+    text = html.unescape(re.sub('<[^>]+>', ' ', raw))
+    text = re.sub(r'\s+', ' ', text)
+    pattern = (r'As of (?:[A-Za-z]+ )?(\d{1,2} [A-Za-z]+ \d{4}),? '
+               r'Ardingly Reservoir and Arlington Reservoir are ([\d.]+) (?:per cent|%) '
+               r'and ([\d.]+) (?:per cent|%) full,? respectively')
+    matches = re.findall(pattern, text, re.I)
+    if not matches:
+        raise ValueError('Supplier page format changed; dated percentages not found')
+    rows = []
+    for date, ardingly, arlington in matches:
+        day = dt.datetime.strptime(date, '%d %B %Y').date().isoformat()
+        rows.append((point(day, ardingly), point(day, arlington)))
+    latest = max(rows, key=lambda row: row[0]['date'])
+    return {'ardingly': [latest[0]], 'arlington': [latest[1]]}
+
+def parse_sw(features):
+    result = {key: [] for key in ('bewl', 'darwell', 'powdermill', 'weirwood')}
+    for feature in features:
+        row = feature['attributes']
+        name = re.sub('[^a-z]', '', row['RESERVOIR_NAME'].lower()).replace('reservoir', '')
+        name = {'bewlwater': 'bewl'}.get(name, name)
+        if name not in result:
+            continue
+        if row['CURRENT_PERCENTAGE'] is None:
+            continue
+        day = dt.datetime.fromtimestamp(row['DATE'] / 1000, dt.timezone.utc).date().isoformat()
+        result[name].append(point(day, row['CURRENT_PERCENTAGE']))
+    if any(not rows for rows in result.values()):
+        raise ValueError('Southern Water feed is missing a reservoir')
+    return result
+
+def collect_sw():
+    meta = json.loads(fetch('https://www.arcgis.com/sharing/rest/content/items/' + ITEM + '?f=json'))
+    if meta.get('accessInformation') != 'Southern Water':
+        raise ValueError('Unexpected data publisher')
+    base = meta['url'] + '/0/query?'
+    cutoff = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=730)).isoformat()
+    features = []
+    for offset in range(0, 20000, 1000):
+        query = urllib.parse.urlencode({'where': "DATE >= TIMESTAMP '" + cutoff + " 00:00:00'",
+            'outFields': 'RESERVOIR_NAME,DATE,CURRENT_PERCENTAGE', 'returnGeometry': 'false',
+            'orderByFields': 'ObjectId ASC', 'resultOffset': offset, 'resultRecordCount': 1000, 'f': 'json'})
+        response = json.loads(fetch(base + query))
+        if 'error' in response:
+            raise ValueError('Southern Water API query failed')
+        batch = response.get('features', [])
+        features.extend(batch)
+        if not response.get('exceededTransferLimit'):
+            return parse_sw(features)
+        if not batch:
+            raise ValueError('Incomplete API pagination')
+    raise ValueError('API pagination limit exceeded')
+
+def merge(old, new):
+    by_date = {p['date']: p for p in old}
+    by_date.update({p['date']: p for p in new})
+    return sorted(by_date.values(), key=lambda p: p['date'])
+
+def main():
+    previous = json.loads(DATA.read_text()) if DATA.exists() else {'reservoirs': []}
+    old = {r['id']: r for r in previous['reservoirs']}
+    checked = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    readings, errors = {}, {}
+    for source, collect in [('sew', lambda: parse_sew(fetch(SEW))), ('sw', collect_sw)]:
+        try:
+            readings.update(collect())
+        except Exception as exc:
+            errors[source] = str(exc)
+            print(f'::warning::{source}: {exc}', file=sys.stderr)
+    reservoirs = []
+    for key, name, area, source in CATALOG:
+        previous_row = old.get(key, {})
+        history = merge(previous_row.get('history', []), readings.get(key, []))
+        reservoirs.append({'id': key, 'name': name, 'area': area,
+            'operator': 'South East Water' if source == 'sew' else 'Southern Water',
+            'source_url': SEW if source == 'sew' else SW,
+            'cadence': 'Weekly publication' if source == 'sew' else 'Periodic open-data publication',
+            'stale_after_days': 14 if source == 'sew' else 45,
+            'checked_at': checked,
+            'last_success_at': previous_row.get('last_success_at') if source in errors else checked,
+            'error': errors.get(source), 'history': history,
+            'latest': history[-1] if history else None})
+    output = {'generated_at': checked, 'reservoirs': reservoirs}
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    temp = DATA.with_suffix('.tmp')
+    temp.write_text(json.dumps(output, indent=2) + '\n')
+    temp.replace(DATA)
+    print('Saved readings for', sum(bool(r['latest']) for r in reservoirs), 'of 6 reservoirs')
+    return bool(errors)
+
+if __name__ == '__main__':
+    sys.exit(main())
