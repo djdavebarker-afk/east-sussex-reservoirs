@@ -29,9 +29,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-        - uses: actions/checkout@v4
-     with:
-       ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -62,3 +62,4 @@ jobs:
         run: |
           echo "Source refresh failed; last valid readings retained."
           exit 1
+
