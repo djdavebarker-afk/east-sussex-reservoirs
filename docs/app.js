@@ -29,7 +29,7 @@ function renderCards(){
   capacity.append(element('span','Published capacity'),element('strong',info?.capacity?num(info.capacity)+' million litres':'Not verified'));
   if(info?.source){const source=element('a','Capacity source');source.href=info.source;source.target='_blank';source.rel='noopener';capacity.append(source);}c.append(capacity);
   const bottom=element('div',undefined,'card-bottom');const link=element('a',r.operator);link.href=r.source_url;link.target='_blank';link.rel='noopener';
-  const button=element('button','View history');button.type='button';button.setAttribute('aria-label','View '+r.name+' history');button.onclick=()=>{$('reservoir').value=r.id;renderChart();$('history-title').scrollIntoView({behavior:'smooth',block:'start'});};bottom.append(link,button);c.append(bottom);$('cards').append(c);
+  const button=element('button','View history');button.type='button';button.setAttribute('aria-label','View '+r.name+' history');button.onclick=()=>{$('reservoir').value=r.id;renderChart();$('history-title').scrollIntoView({behavior:'smooth',block:'start'});};bottom.append(link,button);c.append(bottom);const newsButton=element('button','News & works');newsButton.type='button';newsButton.className='card-news';newsButton.setAttribute('aria-label',r.name+' news and works');newsButton.onclick=()=>showReservoirNews(r.id);c.append(newsButton);$('cards').append(c);
  }
 }
 function selected(){return data?.reservoirs.find(r=>r.id===$('reservoir').value);}
@@ -79,7 +79,7 @@ function renderMap(){
   popup.append(element('p',r.error?'Latest source check failed; showing saved data.':fresh(r)?'Within source freshness window':'Older reading'));
   popup.append(element('p','Published capacity: '+num(info.capacity)+' million litres'));
   const source=element('a','Capacity source');source.href=info.source;source.target='_blank';source.rel='noopener';popup.append(source,element('br'));
-  const history=element('button','View '+r.name+' history');history.type='button';history.onclick=()=>{$('reservoir').value=r.id;renderChart();$('history-title').scrollIntoView({behavior:'smooth'});};popup.append(history);
+  const history=element('button','View '+r.name+' history');history.type='button';history.onclick=()=>{$('reservoir').value=r.id;renderChart();$('history-title').scrollIntoView({behavior:'smooth'});};popup.append(history);const newsButton=element('button','News & works');newsButton.type='button';newsButton.onclick=()=>showReservoirNews(r.id);popup.append(element('br'),newsButton);
   if(!mapMarkers[r.id]){mapMarkers[r.id]=L.marker([info.lat,info.lon],{title:r.name,alt:r.name+' reservoir',icon:L.divIcon({className:'reservoir-pin',html:'<span></span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(reservoirMap);}
   mapMarkers[r.id].bindPopup(popup);
   const button=element('button',r.name);button.type='button';button.onclick=()=>{reservoirMap.setView([info.lat,info.lon],11);mapMarkers[r.id].openPopup();};$('map-list').append(button);
@@ -93,7 +93,7 @@ async function load(){
  const overdue=Date.now()-new Date(data.generated_at).getTime()>36*3600000;const failed=data.reservoirs.some(r=>r.error);
  $('health').textContent=overdue?'Collection overdue':failed?'Some source checks failed':'Last collection completed';
  $('notice').textContent=overdue?'Automatic collection is overdue. These are saved readings; check the update workflow.':failed?'Some sources could not be refreshed. Last valid readings remain visible.':'Latest available supplier data. Weekly and periodic sources have different measurement dates.';
- renderCards();renderChart();renderMap();
+ renderCards();renderChart();renderMap();renderNews(data);
  }catch(e){$('notice').textContent='Could not load updated data. '+(data?'Previously loaded readings remain visible.':'Please reload or use the source links below.');$('health').textContent='Dashboard refresh failed';}
 }
 $('filter').onchange=renderCards;$('reservoir').onchange=renderChart;$('period').onchange=renderChart;

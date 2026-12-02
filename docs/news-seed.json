@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "weirwood-rebuild",
+      "title": "Weir Wood treatment works rebuild",
+      "reservoirs": [
+        "weirwood"
+      ],
+      "category": "Works",
+      "url": "https://www.dwi.gov.uk/water-companies/improvement-programmes/southern-water-improvement-programmes/srn-2024-00016-v3/",
+      "publisher": "Drinking Water Inspectorate",
+      "summary": "The regulator requires construction, commissioning and entry into supply of a 20-million-litres-per-day treatment plant by 31 December 2030. This is a required milestone, not confirmation that construction is complete or the works has restarted.",
+      "published_at": null,
+      "reviewed_at": "2026-12-02",
+      "kind": "reviewed"
+    },
+    {
+      "id": "arlington-network",
+      "title": "Equipment installation at Arlington",
+      "reservoirs": [
+        "arlington"
+      ],
+      "category": "Works",
+      "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/arlington-reservoir/",
+      "publisher": "South East Water",
+      "summary": "South East Water announced equipment installation to improve network connectivity, starting 26 October 2026 for approximately seven weeks. The announcement also described temporary traffic lights on Station Road. Completion has not been verified.",
+      "published_at": null,
+      "reviewed_at": "2026-12-02",
+      "kind": "reviewed"
+    },
+    {
+      "id": "ardingly-embankment",
+      "title": "Ardingly embankment repairs and access changes",
+      "reservoirs": [
+        "ardingly"
+      ],
+      "category": "Visitor notices",
+      "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/ardingly-reservoir-remedial-works/",
+      "publisher": "South East Water",
+      "summary": "The supplier plans permanent repairs to a slipped embankment. Its 16 November 2026 update reported site preparation, with piling dependent on the reservoir level. The page describes closure of the car park, activity centre and caf\u00e9 for around 12 months from September 2026, while maintaining walking-trail access. Check the source before visiting.",
+      "published_at": null,
+      "reviewed_at": "2026-12-02",
+      "kind": "reviewed"
+    },
+    {
+      "id": "sussex-transfers",
+      "title": "Water transfers and a possible buried pipeline",
+      "reservoirs": [
+        "ardingly",
+        "weirwood",
+        "bewl"
+      ],
+      "category": "Water resources",
+      "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/ardingly-reservoir/",
+      "publisher": "South East Water",
+      "summary": "South East Water says it is studying a longer-term buried link between Weir Wood and Ardingly after moving away from an emergency overland option. The same page reports that a treated-water connection from Bewl to East Sussex is operating. Feasibility work does not mean the Weir Wood link has been approved or built.",
+      "published_at": null,
+      "reviewed_at": "2026-12-02",
+      "kind": "reviewed"
+    }
+  ]
+}
