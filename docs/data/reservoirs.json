@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:29:01+00:00",
+  "generated_at": "2026-12-02T08:58:25+00:00",
   "reservoirs": [
     {
       "id": "arlington",
@@ -9,8 +9,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
@@ -31,8 +31,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
@@ -2849,8 +2849,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
@@ -5667,8 +5667,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
@@ -8485,8 +8485,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
@@ -8507,8 +8507,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-01T21:29:01+00:00",
-      "last_success_at": "2026-12-01T21:29:01+00:00",
+      "checked_at": "2026-12-02T08:58:25+00:00",
+      "last_success_at": "2026-12-02T08:58:25+00:00",
       "error": null,
       "history": [
         {
