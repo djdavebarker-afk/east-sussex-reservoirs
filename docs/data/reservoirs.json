@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:23:56+00:00",
+  "generated_at": "2026-12-02T20:24:40+00:00",
   "reservoirs": [
     {
       "id": "arlington",
@@ -9,8 +9,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -31,8 +31,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -2849,8 +2849,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -5667,8 +5667,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -8485,8 +8485,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -8507,8 +8507,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-02T20:23:56+00:00",
-      "last_success_at": "2026-12-02T20:23:56+00:00",
+      "checked_at": "2026-12-02T20:24:40+00:00",
+      "last_success_at": "2026-12-02T20:24:40+00:00",
       "error": null,
       "history": [
         {
@@ -11317,5 +11317,278 @@
         "percent": 82.02
       }
     }
-  ]
+  ],
+  "news": {
+    "checked_at": "2026-12-02T20:24:43+00:00",
+    "seed_digest": "57417e361e98bffda4566ea386566d5ffb059017ec6a9acd278057ea3580391f",
+    "items": [
+      {
+        "id": "ardingly-embankment",
+        "title": "Ardingly embankment repairs and access changes",
+        "reservoirs": [
+          "ardingly"
+        ],
+        "category": "Visitor notices",
+        "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/ardingly-reservoir-remedial-works/",
+        "publisher": "South East Water",
+        "summary": "The supplier plans permanent repairs to a slipped embankment. Its 16 November 2026 update reported site preparation, with piling dependent on the reservoir level. The page describes closure of the car park, activity centre and caf\u00e9 for around 12 months from September 2026, while maintaining walking-trail access. Check the source before visiting.",
+        "published_at": null,
+        "reviewed_at": "2026-12-02",
+        "kind": "reviewed",
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "error": null,
+        "reviewed_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
+        "content_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
+        "review_needed": false,
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "id": "weirwood-rebuild",
+        "title": "Weir Wood treatment works rebuild",
+        "reservoirs": [
+          "weirwood"
+        ],
+        "category": "Works",
+        "url": "https://www.dwi.gov.uk/water-companies/improvement-programmes/southern-water-improvement-programmes/srn-2024-00016-v3/",
+        "publisher": "Drinking Water Inspectorate",
+        "summary": "The regulator requires construction, commissioning and entry into supply of a 20-million-litres-per-day treatment plant by 31 December 2030. This is a required milestone, not confirmation that construction is complete or the works has restarted.",
+        "published_at": null,
+        "reviewed_at": "2026-12-02",
+        "kind": "reviewed",
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "error": null,
+        "reviewed_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
+        "content_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
+        "review_needed": false,
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "id": "arlington-network",
+        "title": "Equipment installation at Arlington",
+        "reservoirs": [
+          "arlington"
+        ],
+        "category": "Works",
+        "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/arlington-reservoir/",
+        "publisher": "South East Water",
+        "summary": "South East Water announced equipment installation to improve network connectivity, starting 26 October 2026 for approximately seven weeks. The announcement also described temporary traffic lights on Station Road. Completion has not been verified.",
+        "published_at": null,
+        "reviewed_at": "2026-12-02",
+        "kind": "reviewed",
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "error": null,
+        "reviewed_hash": "62eca4ab2d8184ff3de4899a1714878a004dc44b2a50df9d1447b817fadd876b",
+        "content_hash": "62eca4ab2d8184ff3de4899a1714878a004dc44b2a50df9d1447b817fadd876b",
+        "review_needed": false,
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "id": "sussex-transfers",
+        "title": "Water transfers and a possible buried pipeline",
+        "reservoirs": [
+          "ardingly",
+          "weirwood",
+          "bewl"
+        ],
+        "category": "Water resources",
+        "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/ardingly-reservoir/",
+        "publisher": "South East Water",
+        "summary": "South East Water says it is studying a longer-term buried link between Weir Wood and Ardingly after moving away from an emergency overland option. The same page reports that a treated-water connection from Bewl to East Sussex is operating. Feasibility work does not mean the Weir Wood link has been approved or built.",
+        "published_at": null,
+        "reviewed_at": "2026-12-02",
+        "kind": "reviewed",
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "error": null,
+        "reviewed_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
+        "content_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
+        "review_needed": false,
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "url": "https://www.gov.uk/government/news/drought-permit-granted-to-help-ardingly-reservoir/",
+        "title": "Drought permit granted to help Ardingly Reservoir",
+        "reservoirs": [
+          "ardingly"
+        ],
+        "publisher": "GOV.UK",
+        "published_at": "2026-10-02",
+        "id": "7db3f778e289e425",
+        "kind": "discovered",
+        "category": "Official link",
+        "first_seen": "2026-12-02T20:24:43+00:00",
+        "last_seen": "2026-12-02T20:24:43+00:00",
+        "summary": null
+      },
+      {
+        "url": "https://www.gov.uk/government/news/environment-agency-issues-permit-to-southern-water-for-bewl-reservoir/",
+        "title": "Environment Agency issues permit to Southern Water for Bewl reservoir",
+        "reservoirs": [
+          "bewl"
+        ],
+        "publisher": "GOV.UK",
+        "published_at": "2018-01-17",
+        "id": "39afac906ac1c850",
+        "kind": "discovered",
+        "category": "Official link",
+        "first_seen": "2026-12-02T20:24:43+00:00",
+        "last_seen": "2026-12-02T20:24:43+00:00",
+        "summary": null
+      }
+    ],
+    "sources": [
+      {
+        "publisher": "South East Water news",
+        "url": "https://www.southeastwater.co.uk/about/updates/news/",
+        "reservoirs": [
+          "arlington",
+          "ardingly",
+          "bewl",
+          "weirwood"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "South East Water works",
+        "url": "https://www.southeastwater.co.uk/about/updates/improving-your-water-network/",
+        "reservoirs": [
+          "arlington",
+          "ardingly",
+          "bewl",
+          "weirwood"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "Southern Water news",
+        "url": "https://www.southernwater.co.uk/latest-news/",
+        "reservoirs": [
+          "bewl",
+          "darwell",
+          "powdermill",
+          "weirwood"
+        ],
+        "error": "HTTP Error 403: Forbidden",
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": null
+      },
+      {
+        "publisher": "Drinking Water Inspectorate",
+        "url": "https://www.dwi.gov.uk/water-companies/improvement-programmes/southern-water-improvement-programmes/",
+        "reservoirs": [
+          "bewl",
+          "darwell",
+          "powdermill",
+          "weirwood"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 arlington",
+        "url": "https://www.gov.uk/search/all?keywords=%22arlington%22",
+        "reservoirs": [
+          "arlington"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 ardingly",
+        "url": "https://www.gov.uk/search/all?keywords=%22ardingly%22",
+        "reservoirs": [
+          "ardingly"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 bewl",
+        "url": "https://www.gov.uk/search/all?keywords=%22bewl%22",
+        "reservoirs": [
+          "bewl"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 darwell",
+        "url": "https://www.gov.uk/search/all?keywords=%22darwell%22",
+        "reservoirs": [
+          "darwell"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 powdermill",
+        "url": "https://www.gov.uk/search/all?keywords=%22powder+mill%22",
+        "reservoirs": [
+          "powdermill"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 weirwood",
+        "url": "https://www.gov.uk/search/all?keywords=%22weir+wood%22",
+        "reservoirs": [
+          "weirwood"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Bewl Water",
+        "url": "https://news.google.com/search?q=%22Bewl+Water%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "bewl"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Darwell reservoir",
+        "url": "https://news.google.com/search?q=%22Darwell+reservoir%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "darwell"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Powdermill reservoir",
+        "url": "https://news.google.com/search?q=%22Powdermill+reservoir%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "powdermill"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Weir Wood",
+        "url": "https://news.google.com/search?q=%28%22Weir+Wood%22+OR+Weirwood%29+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "weirwood"
+        ],
+        "error": null,
+        "checked_at": "2026-12-02T20:24:43+00:00",
+        "last_success_at": "2026-12-02T20:24:43+00:00"
+      }
+    ],
+    "error_count": 1
+  }
 }
