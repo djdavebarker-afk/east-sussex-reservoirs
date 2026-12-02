@@ -97,7 +97,7 @@ def merge(old, new):
     by_date.update({p['date']: p for p in new})
     return sorted(by_date.values(), key=lambda p: p['date'])
 
-def main():
+def main(include_news=False):
     previous = json.loads(DATA.read_text()) if DATA.exists() else {'reservoirs': []}
     old = {r['id']: r for r in previous['reservoirs']}
     checked = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
@@ -122,6 +122,21 @@ def main():
             'error': errors.get(source), 'history': history,
             'latest': history[-1] if history else None})
     output = {'generated_at': checked, 'reservoirs': reservoirs}
+    if 'news' in previous:
+        output['news'] = previous['news']
+    if include_news:
+        try:
+            try:
+                from .news_collector import collect_news
+            except ImportError:
+                from news_collector import collect_news
+            seeds = json.loads((ROOT / 'docs/news-seed.json').read_text())['items']
+            output['news'] = collect_news(previous.get('news'), seeds)
+            if output['news'].get('error_count'):
+                print('::warning::Some news sources could not be checked; see site source-check details.', file=sys.stderr)
+        except Exception as exc:
+            output['news'] = {**previous.get('news', {}), 'attempted_at': checked, 'error': str(exc)}
+            print(f'::warning::News check failed: {exc}', file=sys.stderr)
     DATA.parent.mkdir(parents=True, exist_ok=True)
     temp = DATA.with_suffix('.tmp')
     temp.write_text(json.dumps(output, indent=2) + '\n')
@@ -130,4 +145,4 @@ def main():
     return bool(errors)
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(include_news=True))
