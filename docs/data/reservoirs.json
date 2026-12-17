@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:07:43+00:00",
+  "generated_at": "2026-12-17T07:28:31+00:00",
   "reservoirs": [
     {
       "id": "arlington",
@@ -9,8 +9,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -39,8 +39,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -2857,8 +2857,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -5675,8 +5675,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -8493,8 +8493,8 @@
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
       "cadence": "Weekly publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -8523,8 +8523,8 @@
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-16T19:07:43+00:00",
-      "last_success_at": "2026-12-16T19:07:43+00:00",
+      "checked_at": "2026-12-17T07:28:31+00:00",
+      "last_success_at": "2026-12-17T07:28:31+00:00",
       "error": null,
       "history": [
         {
@@ -11335,7 +11335,7 @@
     }
   ],
   "news": {
-    "checked_at": "2026-12-15T19:52:42+00:00",
+    "checked_at": "2026-12-17T07:28:34+00:00",
     "seed_digest": "57417e361e98bffda4566ea386566d5ffb059017ec6a9acd278057ea3580391f",
     "items": [
       {
@@ -11351,12 +11351,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-15T19:52:42+00:00",
+        "checked_at": "2026-12-17T07:28:34+00:00",
         "error": null,
         "reviewed_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "content_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "review_needed": false,
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "id": "arlington-network",
@@ -11371,12 +11371,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-15T19:52:42+00:00",
+        "checked_at": "2026-12-17T07:28:34+00:00",
         "error": null,
         "reviewed_hash": "62eca4ab2d8184ff3de4899a1714878a004dc44b2a50df9d1447b817fadd876b",
         "content_hash": "62eca4ab2d8184ff3de4899a1714878a004dc44b2a50df9d1447b817fadd876b",
         "review_needed": false,
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "id": "ardingly-embankment",
@@ -11391,12 +11391,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-15T19:52:42+00:00",
+        "checked_at": "2026-12-17T07:28:34+00:00",
         "error": null,
         "reviewed_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "content_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "review_needed": false,
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "id": "sussex-transfers",
@@ -11413,12 +11413,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-15T19:52:42+00:00",
+        "checked_at": "2026-12-17T07:28:34+00:00",
         "error": null,
         "reviewed_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "content_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "review_needed": false,
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "url": "https://www.gov.uk/government/news/drought-permit-granted-to-help-ardingly-reservoir/",
@@ -11447,7 +11447,7 @@
         "kind": "discovered",
         "category": "Official link",
         "first_seen": "2026-12-02T20:24:43+00:00",
-        "last_seen": "2026-12-15T19:52:42+00:00",
+        "last_seen": "2026-12-17T07:28:34+00:00",
         "summary": null
       }
     ],
@@ -11462,8 +11462,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "South East Water works",
@@ -11475,8 +11475,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "Southern Water news",
@@ -11488,7 +11488,7 @@
           "weirwood"
         ],
         "error": "HTTP Error 403: Forbidden",
-        "checked_at": "2026-12-15T19:52:42+00:00",
+        "checked_at": "2026-12-17T07:28:34+00:00",
         "last_success_at": null
       },
       {
@@ -11501,8 +11501,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 arlington",
@@ -11511,8 +11511,8 @@
           "arlington"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 ardingly",
@@ -11521,8 +11521,8 @@
           "ardingly"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 bewl",
@@ -11531,8 +11531,8 @@
           "bewl"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 darwell",
@@ -11541,8 +11541,8 @@
           "darwell"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 powdermill",
@@ -11551,8 +11551,8 @@
           "powdermill"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 weirwood",
@@ -11561,8 +11561,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "Google News \u00b7 Bewl Water",
@@ -11571,8 +11571,8 @@
           "bewl"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "Google News \u00b7 Darwell reservoir",
@@ -11581,8 +11581,8 @@
           "darwell"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "Google News \u00b7 Powdermill reservoir",
@@ -11591,8 +11591,8 @@
           "powdermill"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       },
       {
         "publisher": "Google News \u00b7 Weir Wood",
@@ -11601,8 +11601,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-15T19:52:42+00:00",
-        "last_success_at": "2026-12-15T19:52:42+00:00"
+        "checked_at": "2026-12-17T07:28:34+00:00",
+        "last_success_at": "2026-12-17T07:28:34+00:00"
       }
     ],
     "error_count": 1
