@@ -16,10 +16,15 @@ from urllib.request import Request, urlopen
 
 ALIASES = {'arlington': ['arlington'], 'ardingly': ['ardingly'], 'bewl': ['bewl'],
            'darwell': ['darwell'], 'powdermill': ['powdermill', 'powder mill'],
-           'weirwood': ['weirwood', 'weir wood']}
+           'weirwood': ['weirwood', 'weir wood'],
+           'chewvalley':['chew valley'], 'blagdon':['blagdon lake','blagdon reservoir'],
+           'cheddar':['cheddar reservoir'], 'barrow':['barrow reservoirs','barrow tanks','barrow gurney reservoirs']}
 HOSTS = {'www.southeastwater.co.uk', 'www.southernwater.co.uk', 'waterresources.southernwater.co.uk',
-         'www.dwi.gov.uk', 'www.gov.uk', 'news.google.com'}
+         'www.dwi.gov.uk', 'www.gov.uk', 'news.google.com', 'www.bristolwater.co.uk'}
+GOOGLE_NAMES={'bewl':'Bewl Water','darwell':'Darwell reservoir','powdermill':'Powdermill reservoir','weirwood':'Weir Wood', 'chewvalley':'Chew Valley Lake','blagdon':'Blagdon Lake','cheddar':'Cheddar reservoir','barrow':'Barrow reservoirs'}
 INDEXES = [
+ ('Bristol Water news','https://www.bristolwater.co.uk/news',['chewvalley','blagdon','cheddar','barrow']),
+ ('Bristol Water updates','https://www.bristolwater.co.uk/our-blogs',['chewvalley','blagdon','cheddar','barrow']),
  ('South East Water news', 'https://www.southeastwater.co.uk/about/updates/news/', ['arlington','ardingly','bewl','weirwood']),
  ('South East Water works', 'https://www.southeastwater.co.uk/about/updates/improving-your-water-network/', ['arlington','ardingly','bewl','weirwood']),
  ('Southern Water news', 'https://www.southernwater.co.uk/latest-news/', ['bewl','darwell','powdermill','weirwood']),
@@ -102,7 +107,7 @@ def discover_index(source):
             target=canonical(urljoin(url,href));reservoirs=match_reservoirs(title)
             if not target or not reservoirs or len(title)<8:continue
             path=urlsplit(target).path
-            if not any(segment in path for segment in ['/updates/news/','/improving-your-water-network/','/latest-news/','/improvement-programmes/']):continue
+            if not any(segment in path for segment in ['/updates/news/','/improving-your-water-network/','/latest-news/','/improvement-programmes/','/news/','/our-blogs/']):continue
             if target==canonical(url):continue
             links.append({'url':target,'title':title[:240],'reservoirs':reservoirs,'publisher':publisher})
     return {'publisher':publisher,'url':url,'reservoirs':coverage,'error':result['error']},links
@@ -146,7 +151,7 @@ def parse_google_rss(raw, key):
 
 
 def discover_google(key):
-    name={'bewl':'Bewl Water','darwell':'Darwell reservoir','powdermill':'Powdermill reservoir','weirwood':'Weir Wood'}[key]
+    name=GOOGLE_NAMES[key]
     query=('("Weir Wood" OR Weirwood)' if key=='weirwood' else '"'+name+'"')+' when:7d'
     url='https://news.google.com/rss/search?'+urlencode({'q':query,'hl':'en-GB','gl':'GB','ceid':'GB:en'})
     status={'publisher':'Google News · '+name,'url':url.replace('/rss/search?','/search?'), 'reservoirs':[key],'error':None}
@@ -171,13 +176,13 @@ def review_state(seed, old, result, now):
 def collect_news(previous, seeds, now=None, force=False):
     now=now or datetime.now(timezone.utc)
     previous=previous or {}
-    seed_digest=sha256(json.dumps(seeds,sort_keys=True).encode()).hexdigest()
+    seed_digest=sha256(json.dumps({'seeds':seeds,'indexes':INDEXES,'aliases':ALIASES,'google':GOOGLE_NAMES},sort_keys=True).encode()).hexdigest()
     if not force and previous.get('checked_at') and previous.get('seed_digest')==seed_digest:
         if now-datetime.fromisoformat(previous['checked_at'])<timedelta(hours=24):return previous
     stamp=now.isoformat(timespec='seconds')
     old={canonical(x['url']):x for x in previous.get('items',[])}
     sources=[];discovered={}
-    tasks=[('index',s) for s in INDEXES]+[('gov',key) for key in ALIASES]+[('google',key) for key in ['bewl','darwell','powdermill','weirwood']]
+    tasks=[('index',s) for s in INDEXES]+[('gov',key) for key in ALIASES]+[('google',key) for key in GOOGLE_NAMES]
     def discover(task):return {'index':discover_index,'gov':discover_gov,'google':discover_google}[task[0]](task[1])
     with ThreadPoolExecutor(max_workers=5) as pool:
         for status, links in pool.map(discover,tasks):

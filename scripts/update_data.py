@@ -12,6 +12,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/data/reservoirs.json'
 SEW = 'https://www.southeastwater.co.uk/about/locations/reservoir-levels/'
+BW = 'https://www.bristolwater.co.uk/en/reservoir-storage'
 ITEM = 'e1c32be0b2364924b24403e80f95904d'
 SW = 'https://www.arcgis.com/home/item.html?id=' + ITEM
 CATALOG = [
@@ -21,6 +22,10 @@ CATALOG = [
  ('bewl', 'Bewl Water', 'Kent / East Sussex border', 'sw'),
  ('ardingly', 'Ardingly', 'Nearby · West Sussex', 'sew'),
  ('weirwood', 'Weir Wood', 'Nearby · regional context', 'sw'),
+ ('chewvalley', 'Chew Valley Lake', 'Nearby · Bath and North East Somerset', 'bw'),
+ ('blagdon', 'Blagdon Lake', 'North Somerset', 'bw'),
+ ('cheddar', 'Cheddar Reservoir', 'Nearby · Somerset', 'bw'),
+ ('barrow', 'Barrow reservoirs', 'North Somerset · reservoir group', 'bw'),
 ]
 
 def fetch(url):
@@ -53,6 +58,24 @@ def parse_sew(raw):
         rows.append((point(day, ardingly), point(day, arlington)))
     latest = max(rows, key=lambda row: row[0]['date'])
     return {'ardingly': [latest[0]], 'arlington': [latest[1]]}
+
+def parse_bw(raw):
+    # Match each dated reservoir statement; never use the combined total or last year's value.
+    text = html.unescape(re.sub('<[^>]+>', ' ', raw))
+    text = re.sub(r'\s+', ' ', text)
+    result = {}
+    for key, name in [('cheddar', 'Cheddar'), ('chewvalley', 'Chew Valley Lake'),
+                      ('blagdon', 'Blagdon Lake'), ('barrow', 'Barrow')]:
+        pattern = (re.escape(name) + r'(?: Reservoirs?)? (\d{1,2}/\d{1,2}/\d{4}) '
+                   + re.escape(name) + r'(?: reservoirs?)? storage is at ([\d.]+)\s*%')
+        matches = re.findall(pattern, text, re.I)
+        rows = [point(dt.datetime.strptime(date, '%d/%m/%Y').date().isoformat(), value)
+                for date, value in matches]
+        if not rows and key != 'barrow':
+            raise ValueError('Bristol Water page changed; dated reading missing for ' + name)
+        result[key] = rows
+    return result
+
 
 def parse_sw(features):
     result = {key: [] for key in ('bewl', 'darwell', 'powdermill', 'weirwood')}
@@ -102,7 +125,7 @@ def main(include_news=False):
     old = {r['id']: r for r in previous['reservoirs']}
     checked = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     readings, errors = {}, {}
-    for source, collect in [('sew', lambda: parse_sew(fetch(SEW))), ('sw', collect_sw)]:
+    for source, collect in [('sew', lambda: parse_sew(fetch(SEW))), ('sw', collect_sw), ('bw', lambda: parse_bw(fetch(BW)))]:
         try:
             readings.update(collect())
         except Exception as exc:
@@ -113,10 +136,12 @@ def main(include_news=False):
         previous_row = old.get(key, {})
         history = merge(previous_row.get('history', []), readings.get(key, []))
         reservoirs.append({'id': key, 'name': name, 'area': area,
-            'operator': 'South East Water' if source == 'sew' else 'Southern Water',
-            'source_url': SEW if source == 'sew' else SW,
-            'cadence': 'Weekly publication' if source == 'sew' else 'Periodic open-data publication',
-            'stale_after_days': 14 if source == 'sew' else 45,
+            'region': 'north-somerset' if source == 'bw' else 'sussex',
+            'operator': {'sew': 'South East Water', 'sw': 'Southern Water', 'bw': 'Bristol Water'}[source],
+            'source_url': {'sew': SEW, 'sw': SW, 'bw': BW}[source],
+            'availability_note': ('A separate Barrow storage percentage is not published on the monitored Bristol Water page.' if key == 'barrow' and not readings.get(key) else None),
+            'cadence': 'Dated supplier publication' if source in ('sew', 'bw') else 'Periodic open-data publication',
+            'stale_after_days': 14 if source in ('sew', 'bw') else 45,
             'checked_at': checked,
             'last_success_at': previous_row.get('last_success_at') if source in errors else checked,
             'error': errors.get(source), 'history': history,
@@ -141,7 +166,7 @@ def main(include_news=False):
     temp = DATA.with_suffix('.tmp')
     temp.write_text(json.dumps(output, indent=2) + '\n')
     temp.replace(DATA)
-    print('Saved readings for', sum(bool(r['latest']) for r in reservoirs), 'of 6 reservoirs')
+    print('Saved readings for', sum(bool(r['latest']) for r in reservoirs), 'of', len(reservoirs), 'reservoir entries')
     return bool(errors)
 
 if __name__ == '__main__':
