@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-12-27T17:37:44+00:00",
+  "generated_at": "2026-12-27T17:38:30+00:00",
   "reservoirs": [
     {
       "id": "arlington",
       "name": "Arlington",
       "area": "East Sussex",
+      "region": "sussex",
       "operator": "South East Water",
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
-      "cadence": "Weekly publication",
+      "availability_note": null,
+      "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -39,12 +41,14 @@
       "id": "darwell",
       "name": "Darwell",
       "area": "East Sussex",
+      "region": "sussex",
       "operator": "Southern Water",
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
+      "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -3061,12 +3065,14 @@
       "id": "powdermill",
       "name": "Powdermill",
       "area": "East Sussex",
+      "region": "sussex",
       "operator": "Southern Water",
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
+      "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -6083,12 +6089,14 @@
       "id": "bewl",
       "name": "Bewl Water",
       "area": "Kent / East Sussex border",
+      "region": "sussex",
       "operator": "Southern Water",
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
+      "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -9105,12 +9113,14 @@
       "id": "ardingly",
       "name": "Ardingly",
       "area": "Nearby \u00b7 West Sussex",
+      "region": "sussex",
       "operator": "South East Water",
       "source_url": "https://www.southeastwater.co.uk/about/locations/reservoir-levels/",
-      "cadence": "Weekly publication",
+      "availability_note": null,
+      "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -9139,12 +9149,14 @@
       "id": "weirwood",
       "name": "Weir Wood",
       "area": "Nearby \u00b7 regional context",
+      "region": "sussex",
       "operator": "Southern Water",
       "source_url": "https://www.arcgis.com/home/item.html?id=e1c32be0b2364924b24403e80f95904d",
+      "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-27T17:37:44+00:00",
-      "last_success_at": "2026-12-27T17:37:44+00:00",
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
       "error": null,
       "history": [
         {
@@ -12156,11 +12168,99 @@
         "date": "2026-12-21",
         "percent": 100.0
       }
+    },
+    {
+      "id": "chewvalley",
+      "name": "Chew Valley Lake",
+      "area": "Nearby \u00b7 Bath and North East Somerset",
+      "region": "north-somerset",
+      "operator": "Bristol Water",
+      "source_url": "https://www.bristolwater.co.uk/en/reservoir-storage",
+      "availability_note": null,
+      "cadence": "Dated supplier publication",
+      "stale_after_days": 14,
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
+      "error": null,
+      "history": [
+        {
+          "date": "2026-12-23",
+          "percent": 64.0
+        }
+      ],
+      "latest": {
+        "date": "2026-12-23",
+        "percent": 64.0
+      }
+    },
+    {
+      "id": "blagdon",
+      "name": "Blagdon Lake",
+      "area": "North Somerset",
+      "region": "north-somerset",
+      "operator": "Bristol Water",
+      "source_url": "https://www.bristolwater.co.uk/en/reservoir-storage",
+      "availability_note": null,
+      "cadence": "Dated supplier publication",
+      "stale_after_days": 14,
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
+      "error": null,
+      "history": [
+        {
+          "date": "2026-12-23",
+          "percent": 61.0
+        }
+      ],
+      "latest": {
+        "date": "2026-12-23",
+        "percent": 61.0
+      }
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar Reservoir",
+      "area": "Nearby \u00b7 Somerset",
+      "region": "north-somerset",
+      "operator": "Bristol Water",
+      "source_url": "https://www.bristolwater.co.uk/en/reservoir-storage",
+      "availability_note": null,
+      "cadence": "Dated supplier publication",
+      "stale_after_days": 14,
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
+      "error": null,
+      "history": [
+        {
+          "date": "2026-12-23",
+          "percent": 86.0
+        }
+      ],
+      "latest": {
+        "date": "2026-12-23",
+        "percent": 86.0
+      }
+    },
+    {
+      "id": "barrow",
+      "name": "Barrow reservoirs",
+      "area": "North Somerset \u00b7 reservoir group",
+      "region": "north-somerset",
+      "operator": "Bristol Water",
+      "source_url": "https://www.bristolwater.co.uk/en/reservoir-storage",
+      "availability_note": "A separate Barrow storage percentage is not published on the monitored Bristol Water page.",
+      "cadence": "Dated supplier publication",
+      "stale_after_days": 14,
+      "checked_at": "2026-12-27T17:38:30+00:00",
+      "last_success_at": "2026-12-27T17:38:30+00:00",
+      "error": null,
+      "history": [],
+      "latest": null
     }
   ],
   "news": {
-    "checked_at": "2026-12-27T17:28:23+00:00",
-    "seed_digest": "0d965ad83ecbfd972e92be1883fbe83db259bf92c3b6bb04dc69fb3a54225094",
+    "checked_at": "2026-12-27T17:38:32+00:00",
+    "seed_digest": "fadb1a1f9c5432961cf75ac2aef1cd080dca4d53f0b785248e8378af3be64645",
     "items": [
       {
         "id": "arlington-network",
@@ -12175,12 +12275,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-22",
         "kind": "reviewed",
-        "checked_at": "2026-12-27T17:28:23+00:00",
+        "checked_at": "2026-12-27T17:38:32+00:00",
         "error": null,
         "reviewed_hash": "5dd01cbcf818dd1569411bfcc1c946176079d99466cdd9926a31707d91640835",
         "content_hash": "5dd01cbcf818dd1569411bfcc1c946176079d99466cdd9926a31707d91640835",
         "review_needed": false,
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "id": "weirwood-rebuild",
@@ -12195,12 +12295,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-27T17:28:23+00:00",
+        "checked_at": "2026-12-27T17:38:32+00:00",
         "error": null,
         "reviewed_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "content_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "review_needed": false,
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "id": "ardingly-embankment",
@@ -12215,12 +12315,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-27T17:28:23+00:00",
+        "checked_at": "2026-12-27T17:38:32+00:00",
         "error": null,
         "reviewed_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "content_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "review_needed": false,
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "id": "sussex-transfers",
@@ -12237,12 +12337,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-27T17:28:23+00:00",
+        "checked_at": "2026-12-27T17:38:32+00:00",
         "error": null,
         "reviewed_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "content_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "review_needed": false,
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "url": "https://www.gov.uk/government/news/drought-permit-granted-to-help-ardingly-reservoir/",
@@ -12271,11 +12371,37 @@
         "kind": "discovered",
         "category": "Official link",
         "first_seen": "2026-12-02T20:24:43+00:00",
-        "last_seen": "2026-12-27T17:28:23+00:00",
+        "last_seen": "2026-12-27T17:38:32+00:00",
         "summary": null
       }
     ],
     "sources": [
+      {
+        "publisher": "Bristol Water news",
+        "url": "https://www.bristolwater.co.uk/news",
+        "reservoirs": [
+          "chewvalley",
+          "blagdon",
+          "cheddar",
+          "barrow"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "Bristol Water updates",
+        "url": "https://www.bristolwater.co.uk/our-blogs",
+        "reservoirs": [
+          "chewvalley",
+          "blagdon",
+          "cheddar",
+          "barrow"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
       {
         "publisher": "South East Water news",
         "url": "https://www.southeastwater.co.uk/about/updates/news/",
@@ -12286,8 +12412,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "South East Water works",
@@ -12299,8 +12425,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "Southern Water news",
@@ -12312,7 +12438,7 @@
           "weirwood"
         ],
         "error": "HTTP Error 403: Forbidden",
-        "checked_at": "2026-12-27T17:28:23+00:00",
+        "checked_at": "2026-12-27T17:38:32+00:00",
         "last_success_at": null
       },
       {
@@ -12325,8 +12451,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 arlington",
@@ -12335,8 +12461,8 @@
           "arlington"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 ardingly",
@@ -12345,8 +12471,8 @@
           "ardingly"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 bewl",
@@ -12355,8 +12481,8 @@
           "bewl"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 darwell",
@@ -12365,8 +12491,8 @@
           "darwell"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 powdermill",
@@ -12375,8 +12501,8 @@
           "powdermill"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 weirwood",
@@ -12385,8 +12511,48 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T17:28:23+00:00"
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 chewvalley",
+        "url": "https://www.gov.uk/search/all?keywords=%22chew+valley%22",
+        "reservoirs": [
+          "chewvalley"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 blagdon",
+        "url": "https://www.gov.uk/search/all?keywords=%22blagdon+reservoir%22",
+        "reservoirs": [
+          "blagdon"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 cheddar",
+        "url": "https://www.gov.uk/search/all?keywords=%22cheddar+reservoir%22",
+        "reservoirs": [
+          "cheddar"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "GOV.UK \u00b7 barrow",
+        "url": "https://www.gov.uk/search/all?keywords=%22barrow+gurney+reservoirs%22",
+        "reservoirs": [
+          "barrow"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "Google News \u00b7 Bewl Water",
@@ -12394,9 +12560,9 @@
         "reservoirs": [
           "bewl"
         ],
-        "error": "HTTP Error 503: Service Unavailable",
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T07:26:58+00:00"
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "Google News \u00b7 Darwell reservoir",
@@ -12404,9 +12570,9 @@
         "reservoirs": [
           "darwell"
         ],
-        "error": "HTTP Error 503: Service Unavailable",
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T07:26:58+00:00"
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "Google News \u00b7 Powdermill reservoir",
@@ -12414,9 +12580,9 @@
         "reservoirs": [
           "powdermill"
         ],
-        "error": "HTTP Error 503: Service Unavailable",
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T07:26:58+00:00"
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       },
       {
         "publisher": "Google News \u00b7 Weir Wood",
@@ -12424,11 +12590,51 @@
         "reservoirs": [
           "weirwood"
         ],
-        "error": "HTTP Error 503: Service Unavailable",
-        "checked_at": "2026-12-27T17:28:23+00:00",
-        "last_success_at": "2026-12-27T07:26:58+00:00"
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Chew Valley Lake",
+        "url": "https://news.google.com/search?q=%22Chew+Valley+Lake%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "chewvalley"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Blagdon Lake",
+        "url": "https://news.google.com/search?q=%22Blagdon+Lake%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "blagdon"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Cheddar reservoir",
+        "url": "https://news.google.com/search?q=%22Cheddar+reservoir%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "cheddar"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
+      },
+      {
+        "publisher": "Google News \u00b7 Barrow reservoirs",
+        "url": "https://news.google.com/search?q=%22Barrow+reservoirs%22+when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
+        "reservoirs": [
+          "barrow"
+        ],
+        "error": null,
+        "checked_at": "2026-12-27T17:38:32+00:00",
+        "last_success_at": "2026-12-27T17:38:32+00:00"
       }
     ],
-    "error_count": 5
+    "error_count": 1
   }
 }
