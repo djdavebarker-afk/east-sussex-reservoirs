@@ -9,3 +9,15 @@ const RESERVOIR_INFO = {
   powdermill: {capacity:1060, lat:50.9485555, lon:0.5606666, source:SW_CAPACITY_SOURCE},
   weirwood: {capacity:5600, lat:51.0946666, lon:-0.0106111, source:SW_CAPACITY_SOURCE}
 };
+
+// North Somerset and neighbouring area: representative map positions, not access points.
+// Capacity values are left blank until verified against consistent supplier definitions.
+Object.assign(RESERVOIR_INFO, {
+ chewvalley:{capacity:null,lat:51.334,lon:-2.623},
+ blagdon:{capacity:null,lat:51.337,lon:-2.706},
+ cheddar:{capacity:null,lat:51.284,lon:-2.800},
+ barrow:{capacity:null,lat:51.398,lon:-2.681}
+});
+const REGION_LABELS={sussex:'East Sussex & nearby','north-somerset':'North Somerset & nearby',all:'All areas'};
+const SOMERSET_IDS=['chewvalley','blagdon','cheddar','barrow'];
+const reservoirRegion=r=>r.region||(SOMERSET_IDS.includes(r.id)?'north-somerset':'sussex');

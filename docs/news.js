@@ -14,13 +14,15 @@ async function renderNews(payload){
 function drawNews(){
  if(!newsData)return;
  const filter=document.getElementById('news-filter').value,period=document.getElementById('news-period').value;
- const names={arlington:'Arlington',ardingly:'Ardingly',bewl:'Bewl Water',darwell:'Darwell',powdermill:'Powdermill',weirwood:'Weir Wood'};
- const items=(newsData.items||[]).filter(r=>(filter==='all'||r.reservoirs.includes(filter))&&(period==='all'||!newsOld(r))).sort((a,b)=>(b.reviewed_at||b.published_at||b.first_seen||'').localeCompare(a.reviewed_at||a.published_at||a.first_seen||''));
- const sources=(newsData.sources||[]).filter(s=>filter==='all'||s.reservoirs.includes(filter));
+ const names=Object.fromEntries((data?.reservoirs||[]).map(r=>[r.id,r.name]));
+ const ids=new Set(visibleReservoirs().map(r=>r.id));
+ const withinArea=r=>(r.reservoirs||[]).some(id=>ids.has(id));
+ const items=(newsData.items||[]).filter(r=>withinArea(r)&&(filter==='all'||r.reservoirs.includes(filter))&&(period==='all'||!newsOld(r))).sort((a,b)=>(b.reviewed_at||b.published_at||b.first_seen||'').localeCompare(a.reviewed_at||a.published_at||a.first_seen||''));
+ const sources=(newsData.sources||[]).filter(s=>withinArea(s)&&(filter==='all'||s.reservoirs.includes(filter)));
  const failed=sources.filter(s=>s.error).length;
  let status=newsData.checked_at?'Sources last checked '+newsDate(newsData.checked_at)+'.':'Daily source checks will begin after the updated collector runs.';
  if(newsData.error)status+=' Last news collection failed; saved updates are shown.';
- else if(failed)status+=' '+failed+' source checks failed; coverage is incomplete.';
+ else if(failed)status+=' '+failed+' source check'+(failed===1?'':'s')+' failed; coverage is incomplete.';
  if(newsData.checked_at&&Date.now()-new Date(newsData.checked_at).getTime()>48*3600000)status+=' News checks are overdue.';
  document.getElementById('news-status').textContent=status;
  const grid=document.getElementById('news-items');grid.replaceChildren();

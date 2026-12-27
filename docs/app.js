@@ -1,7 +1,7 @@
 'use strict';
 let data;
 let reservoirMap, mapMarkers = {};
-const COLORS={arlington:'#007f7b',darwell:'#9c4c0b',powdermill:'#7047ae',bewl:'#2064b3',ardingly:'#b32d60',weirwood:'#566b0c'};
+const COLORS={arlington:'#007f7b',darwell:'#9c4c0b',powdermill:'#7047ae',bewl:'#2064b3',ardingly:'#b32d60',weirwood:'#566b0c',chewvalley:'#087ea4',blagdon:'#ba4962',cheddar:'#7850a4',barrow:'#8a651a'};
 const $=id=>document.getElementById(id);
 const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
 const stamp=value=>value?fmt.format(new Date(value)):'Not available';
@@ -9,20 +9,20 @@ const age=date=>(Date.now()-new Date(date+'T00:00:00Z').getTime())/86400000;
 const fresh=r=>r.latest&&age(r.latest.date)<=r.stale_after_days;
 const num=v=>Number(v).toLocaleString('en-GB',{maximumFractionDigits:2});
 function element(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function activeRegion(){return $('area').value;}
+function visibleReservoirs(){return (data?.reservoirs||[]).filter(r=>activeRegion()==='all'||reservoirRegion(r)===activeRegion());}
 function renderCards(){
  if(!data)return;
- const filter=$('filter').value;
  $('cards').replaceChildren();
- for(const r of data.reservoirs){
-  const nearby=r.area.startsWith('Nearby');
-  if(filter==='local'&&nearby||filter==='nearby'&&!nearby)continue;
+ for(const r of visibleReservoirs()){
   const c=element('article',undefined,'card');
   c.append(element('h3',r.name),element('p',r.area,'area'));
-  c.append(element('span',r.error?'Source check failed':!r.latest?'No reading':fresh(r)?'Published reading':'Older reading','badge'+(!fresh(r)||r.error?' old':'')));
+  c.append(element('span',r.error?'Source check failed':!r.latest?(r.availability_note?'Level not published':'No reading'):fresh(r)?'Published reading':'Older reading','badge'+(!fresh(r)||r.error?' old':'')));
   const reading=element('div',r.latest?num(r.latest.percent):'—','reading');reading.append(element('small','% full'));c.append(reading);
   const meter=element('div',undefined,'meter');meter.setAttribute('aria-hidden','true');const bar=element('span');bar.style.width=(r.latest?Math.min(100,r.latest.percent):0)+'%';meter.append(bar);c.append(meter);
   c.append(element('p','Measured '+stamp(r.latest?.date),'date'));
-  const previous=r.history.at(-2);let change='History builds as readings arrive';
+  if(r.availability_note)c.append(element('p',r.availability_note,'notice'));
+  const previous=r.history.at(-2);let change=r.availability_note&&!r.latest?'No published history available':'History builds as readings arrive';
   if(previous&&r.latest){const delta=r.latest.percent-previous.percent;change=(delta>0?'+':'')+num(delta)+' percentage points since '+stamp(previous.date);}
   c.append(element('p',change,'change'));
   const info=RESERVOIR_INFO[r.id],capacity=element('div',undefined,'capacity');
@@ -34,15 +34,15 @@ function renderCards(){
 }
 function selected(){return data?.reservoirs.find(r=>r.id===$('reservoir').value);}
 function points(r){const cutoff=Date.now()-Number($('period').value)*86400000;return r.history.filter(p=>new Date(p.date+'T00:00:00Z').getTime()>=cutoff);}
-function chartSeries(){return !data?[]:$('reservoir').value==='all'?data.reservoirs:[selected()].filter(Boolean);}
+function chartSeries(){return !data?[]:$('reservoir').value==='all'?visibleReservoirs():[selected()].filter(Boolean);}
 function renderChart(){
  if(!data)return;
  const series=chartSeries().map(r=>({r,rows:points(r)}));
  const all=series.flatMap(({r,rows})=>rows.map(p=>({...p,r}))).sort((a,b)=>a.date.localeCompare(b.date)||a.r.name.localeCompare(b.r.name));
- $('history-title').textContent=($('reservoir').value==='all'?'All reservoirs':selected().name)+' · storage history';
+ $('history-title').textContent=($('reservoir').value==='all'?REGION_LABELS[activeRegion()]:selected()?.name||'Reservoir')+' · storage history';
  $('chart').replaceChildren();$('chart-legend').replaceChildren();
  for(const {r,rows} of series){const item=element('span',undefined,'legend-item');const line=element('span',undefined,'legend-line');line.style.setProperty('--series-color',COLORS[r.id]);item.append(line,element('span',r.name+(rows.length===1?' · single reading':!rows.length?' · no readings':'')));$('chart-legend').append(item);}
- $('chart-note').textContent='All series share the same dates and percentage scale. Points show published measurements; lines are visual guides. Gaps longer than the source freshness window are left unconnected. No values are projected to today. Arlington and Ardingly history builds from first collection.';
+ $('chart-note').textContent='All series share the same dates and percentage scale. Points show published measurements; lines are visual guides. Gaps longer than the source freshness window are left unconnected. No values are projected to today. South East Water and Bristol Water history builds from first collection. Barrow is a reservoir group; no individual basin readings are inferred.';
  if(!all.length){$('chart').append(element('div','No published readings in this period. Try a longer period.','empty-chart'));}
  else{
   const width=Math.max(280,Math.min(1100,$('chart').clientWidth)),right=width-12;
@@ -69,34 +69,52 @@ function renderMap(){
  if(!reservoirMap){
   reservoirMap=L.map('reservoir-map',{scrollWheelZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).on('tileerror',()=>{$('map-status').textContent='Some map tiles could not load. Reservoir markers and the selection buttons still work.';}).addTo(reservoirMap);
-  $('map-reset').onclick=()=>reservoirMap.fitBounds(Object.values(RESERVOIR_INFO).map(r=>[r.lat,r.lon]),{padding:[35,35]});
+  $('map-reset').onclick=()=>{const locations=visibleReservoirs().map(r=>RESERVOIR_INFO[r.id]).filter(Boolean).map(r=>[r.lat,r.lon]);if(locations.length)reservoirMap.fitBounds(locations,{padding:[35,35],maxZoom:11});};
   $('map-reset').onclick();
  }
+ for(const marker of Object.values(mapMarkers))reservoirMap.removeLayer(marker);mapMarkers={};
  $('map-list').replaceChildren();
- for(const r of data.reservoirs){
+ for(const r of visibleReservoirs()){
   const info=RESERVOIR_INFO[r.id];if(!info)continue;
   const popup=element('div');popup.append(element('h3',r.name),element('p',r.latest?num(r.latest.percent)+'% full · measured '+stamp(r.latest.date):'No published reading'));
-  popup.append(element('p',r.error?'Latest source check failed; showing saved data.':fresh(r)?'Within source freshness window':'Older reading'));
-  popup.append(element('p','Published capacity: '+num(info.capacity)+' million litres'));
-  const source=element('a','Capacity source');source.href=info.source;source.target='_blank';source.rel='noopener';popup.append(source,element('br'));
+  popup.append(element('p',r.error?'Latest source check failed; showing saved data.':!r.latest?'No published reading':fresh(r)?'Within source freshness window':'Older reading'));
+  popup.append(element('p',info.capacity?'Published capacity: '+num(info.capacity)+' million litres':'Capacity not yet verified'));
+  if(r.availability_note)popup.append(element('p',r.availability_note));
+  if(info.source){const source=element('a','Capacity source');source.href=info.source;source.target='_blank';source.rel='noopener';popup.append(source,element('br'));}
   const history=element('button','View '+r.name+' history');history.type='button';history.onclick=()=>{$('reservoir').value=r.id;renderChart();$('history-title').scrollIntoView({behavior:'smooth'});};popup.append(history);const newsButton=element('button','News & works');newsButton.type='button';newsButton.onclick=()=>showReservoirNews(r.id);popup.append(element('br'),newsButton);
   if(!mapMarkers[r.id]){mapMarkers[r.id]=L.marker([info.lat,info.lon],{title:r.name,alt:r.name+' reservoir',icon:L.divIcon({className:'reservoir-pin',html:'<span></span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(reservoirMap);}
   mapMarkers[r.id].bindPopup(popup);
   const button=element('button',r.name);button.type='button';button.onclick=()=>{reservoirMap.setView([info.lat,info.lon],11);mapMarkers[r.id].openPopup();};$('map-list').append(button);
  }
+ $('map-reset').onclick();
+}
+function refreshArea(reset=false){
+ const rows=visibleReservoirs();
+ for(const id of ['reservoir','news-filter']){
+  const control=$(id), selection=reset?'all':control.value;control.replaceChildren();
+  const all=element('option','All in selected area');all.value='all';control.append(all);
+  for(const r of rows){const option=element('option',r.name);option.value=r.id;control.append(option);}
+  control.value=rows.some(r=>r.id===selection)?selection:'all';
+ }
+ $('covered').textContent=String(rows.length).padStart(2,'0');
+ $('available').textContent=String(rows.filter(r=>r.latest).length).padStart(2,'0');
+ $('recent').textContent=String(rows.filter(fresh).length).padStart(2,'0');
+ $('area-status').textContent=REGION_LABELS[activeRegion()]+': '+rows.length+' reservoir entries. '+(activeRegion()==='sussex'?'': 'Includes nearby supply reservoirs; Barrow is shown as a group. ')+(rows.length?'':'The new area will appear after the updated collector runs.');
+ const search=document.querySelector('.news-search');search.replaceChildren(element('span','Search the past day on Google:'));
+ for(const r of rows){const a=element('a',r.name);a.href='https://www.google.com/search?'+new URLSearchParams({q:'"'+r.name+'"',tbs:'qdr:d'});a.target='_blank';a.rel='noopener noreferrer';search.append(a);}
+ renderCards();renderChart();renderMap();drawNews();
 }
 async function load(){
  try{const response=await fetch('data/reservoirs.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const incoming=await response.json();if(!Array.isArray(incoming.reservoirs)||!incoming.generated_at)throw Error('Invalid data');data=incoming;
- const selection=$('reservoir').value||'all';$('reservoir').replaceChildren();const allOption=element('option','All reservoirs');allOption.value='all';$('reservoir').append(allOption);for(const r of data.reservoirs){const option=element('option',r.name);option.value=r.id;$('reservoir').append(option);}if(selection==='all'||data.reservoirs.some(r=>r.id===selection))$('reservoir').value=selection;
- $('available').textContent=String(data.reservoirs.filter(r=>r.latest).length).padStart(2,'0');$('recent').textContent=String(data.reservoirs.filter(fresh).length).padStart(2,'0');
  $('checked').textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(new Date(data.generated_at))+' UK';
  const overdue=Date.now()-new Date(data.generated_at).getTime()>36*3600000;const failed=data.reservoirs.some(r=>r.error);
  $('health').textContent=overdue?'Collection overdue':failed?'Some source checks failed':'Last collection completed';
  $('notice').textContent=overdue?'Automatic collection is overdue. These are saved readings; check the update workflow.':failed?'Some sources could not be refreshed. Last valid readings remain visible.':'Latest available supplier data. Weekly and periodic sources have different measurement dates.';
- renderCards();renderChart();renderMap();renderNews(data);
+ refreshArea();renderNews(data);
  }catch(e){$('notice').textContent='Could not load updated data. '+(data?'Previously loaded readings remain visible.':'Please reload or use the source links below.');$('health').textContent='Dashboard refresh failed';}
 }
-$('filter').onchange=renderCards;$('reservoir').onchange=renderChart;$('period').onchange=renderChart;
-$('download').onclick=()=>{const series=chartSeries();if(!series.length)return;const csv='reservoir,date,percent_full,source\n'+series.flatMap(r=>points(r).map(p=>[r.name,p.date,p.percent,r.source_url].join(','))).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=element('a');a.href=url;a.download=($('reservoir').value==='all'?'all-reservoirs':selected().id)+'-readings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+try{const saved=localStorage.getItem('reservoir-area');if(Object.hasOwn(REGION_LABELS,saved))$('area').value=saved;}catch{}
+$('area').onchange=()=>{try{localStorage.setItem('reservoir-area',activeRegion());}catch{}refreshArea(true);};$('reservoir').onchange=renderChart;$('period').onchange=renderChart;
+$('download').onclick=()=>{const series=chartSeries();if(!series.length)return;const csv='reservoir,date,percent_full,source\n'+series.flatMap(r=>points(r).map(p=>[r.name,p.date,p.percent,r.source_url].join(','))).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=element('a');a.href=url;a.download=($('reservoir').value==='all'?activeRegion()+'-reservoirs':selected().id)+'-readings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 window.addEventListener('resize',()=>{if(data)renderChart();if(reservoirMap){reservoirMap.invalidateSize();$('map-reset').onclick();}});
 load();setInterval(load,300000);
