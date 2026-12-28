@@ -5,3 +5,5 @@
 .news-search{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.875rem;color:var(--muted);margin:12px 0}.news-search a{color:var(--teal)}
 
 .area-picker{padding:24px;background:#e7f0ee;border:1px solid var(--line);border-radius:10px;margin-bottom:24px}.area-picker label{font-size:1.1rem;font-weight:650;color:var(--ink)}.area-picker p{margin:12px 0 0;color:var(--muted);font-size:.95rem}@media(max-width:620px){.area-picker label{align-items:flex-start;flex-direction:column;gap:8px}.area-picker select{width:100%}.brand{letter-spacing:.04em}}
+
+.project-card{border-style:dashed}.project-badge{background:#edf0fb;color:#4c4774}.project-description{color:var(--muted);margin:24px 0}.project-pin span{background:#777093;border-style:dashed}

@@ -18,6 +18,8 @@ Object.assign(RESERVOIR_INFO, {
  cheddar:{capacity:null,lat:51.284,lon:-2.800},
  barrow:{capacity:null,lat:51.398,lon:-2.681}
 });
-const REGION_LABELS={sussex:'East Sussex & nearby','north-somerset':'North Somerset & nearby',all:'All areas'};
+Object.assign(RESERVOIR_INFO,{farmoor:{capacity:13750,approximate:true,source:"https://www.oxfordsailing.club/the-club/farmoor-reservoir",lat:51.754,lon:-1.343},whitehorse:{capacity:null,lat:51.640,lon:-1.337}});
+// White Horse marker indicates the proposed area, not an approved boundary or access point.
+const REGION_LABELS={sussex:'East Sussex & nearby','north-somerset':'North Somerset & nearby',oxford:'Oxford & Abingdon',all:'All areas'};
 const SOMERSET_IDS=['chewvalley','blagdon','cheddar','barrow'];
-const reservoirRegion=r=>r.region||(SOMERSET_IDS.includes(r.id)?'north-somerset':'sussex');
+const reservoirRegion=r=>r.region||(['farmoor','whitehorse'].includes(r.id)?'oxford':SOMERSET_IDS.includes(r.id)?'north-somerset':'sussex');

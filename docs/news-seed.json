@@ -57,6 +57,20 @@
       "published_at": null,
       "reviewed_at": "2026-12-02",
       "kind": "reviewed"
+    },
+    {
+      "id": "whitehorse-planning",
+      "title": "White Horse Reservoir application accepted for examination",
+      "reservoirs": [
+        "whitehorse"
+      ],
+      "category": "Planning",
+      "url": "https://www.thames-sro.co.uk/projects/white-horse-reservoir-previously-known-as-south-east-strategic-reservoir-option-sesro/",
+      "publisher": "Thames Water project website",
+      "summary": "The project website says the Development Consent Order application was accepted for examination in December 2026. Acceptance allows the examination to proceed; it is not permission to build. The developer forecasts main construction from 2029 and operation in 2040 if consent is granted. These are proposed dates, not confirmed delivery milestones. The scheme was previously called SESRO and is also known as the Abingdon reservoir proposal.",
+      "published_at": null,
+      "reviewed_at": "2026-12-27",
+      "kind": "reviewed"
     }
   ]
 }
