@@ -1,4 +1,5 @@
 """Collect published readings. Python standard library only; no API keys."""
+import calendar
 import datetime as dt
 import html
 import json
@@ -15,6 +16,9 @@ SEW = 'https://www.southeastwater.co.uk/about/locations/reservoir-levels/'
 BW = 'https://www.bristolwater.co.uk/en/reservoir-storage'
 ITEM = 'e1c32be0b2364924b24403e80f95904d'
 SW = 'https://www.arcgis.com/home/item.html?id=' + ITEM
+EA = 'https://www.gov.uk/government/publications/water-situation-local-area-reports'
+FARMOOR_SOURCE = EA
+PROJECT = 'https://www.thames-sro.co.uk/projects/white-horse-reservoir-previously-known-as-south-east-strategic-reservoir-option-sesro/'
 CATALOG = [
  ('arlington', 'Arlington', 'East Sussex', 'sew'),
  ('darwell', 'Darwell', 'East Sussex', 'sw'),
@@ -26,6 +30,7 @@ CATALOG = [
  ('blagdon', 'Blagdon Lake', 'North Somerset', 'bw'),
  ('cheddar', 'Cheddar Reservoir', 'Nearby · Somerset', 'bw'),
  ('barrow', 'Barrow reservoirs', 'North Somerset · reservoir group', 'bw'),
+ ('farmoor', 'Farmoor Reservoir', 'Oxfordshire · Farmoor 1 & 2 complex', 'ea'),
 ]
 
 def fetch(url):
@@ -77,6 +82,44 @@ def parse_bw(raw):
     return result
 
 
+def report_links(raw):
+    # Discover the dated Thames summary from the official collection, including year rollover.
+    paths = re.findall(r'href=["\']([^"\']*thames-water-situation-[a-z]+-\d{4}-summary)["\']', raw, re.I)
+    reports = {}
+    for path in paths:
+        match = re.search(r'thames-water-situation-([a-z]+)-(\d{4})-summary$', path, re.I)
+        try:
+            month = dt.datetime.strptime(match[1], '%B').month
+            year = int(match[2])
+            day = dt.date(year, month, calendar.monthrange(year, month)[1])
+        except (ValueError, TypeError):
+            continue
+        url = urllib.parse.urljoin(EA, html.unescape(path))
+        if urllib.parse.urlsplit(url).netloc == 'www.gov.uk' and day <= dt.datetime.now(dt.timezone.utc).date():
+            reports[day] = url
+    if not reports:
+        raise ValueError('No dated Thames monthly summary found on GOV.UK')
+    return sorted(reports.items(), reverse=True)
+
+
+def parse_farmoor(raw, day):
+    text = html.unescape(re.sub('<[^>]+>', ' ', raw))
+    text = re.sub(r'\s+', ' ', text)
+    # Require the specific reservoir and reporting month, excluding prior-month and London totals.
+    matches = re.findall(r'Farmoor Reservoir ended '+day.strftime('%B')+r' at ([\d.]+)% of capacity', text, re.I)
+    if len(set(matches)) != 1:
+        raise ValueError('Dated Farmoor percentage not found or ambiguous in monthly summary')
+    return {'farmoor': [point(day.isoformat(), matches[0])]}
+
+
+def collect_farmoor():
+    global FARMOOR_SOURCE
+    day, url = report_links(fetch(EA))[0]
+    readings = parse_farmoor(fetch(url), day)
+    FARMOOR_SOURCE = url
+    return readings
+
+
 def parse_sw(features):
     result = {key: [] for key in ('bewl', 'darwell', 'powdermill', 'weirwood')}
     for feature in features:
@@ -125,7 +168,7 @@ def main(include_news=False):
     old = {r['id']: r for r in previous['reservoirs']}
     checked = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     readings, errors = {}, {}
-    for source, collect in [('sew', lambda: parse_sew(fetch(SEW))), ('sw', collect_sw), ('bw', lambda: parse_bw(fetch(BW)))]:
+    for source, collect in [('sew', lambda: parse_sew(fetch(SEW))), ('sw', collect_sw), ('bw', lambda: parse_bw(fetch(BW))), ('ea', collect_farmoor)]:
         try:
             readings.update(collect())
         except Exception as exc:
@@ -136,16 +179,23 @@ def main(include_news=False):
         previous_row = old.get(key, {})
         history = merge(previous_row.get('history', []), readings.get(key, []))
         reservoirs.append({'id': key, 'name': name, 'area': area,
-            'region': 'north-somerset' if source == 'bw' else 'sussex',
-            'operator': {'sew': 'South East Water', 'sw': 'Southern Water', 'bw': 'Bristol Water'}[source],
-            'source_url': {'sew': SEW, 'sw': SW, 'bw': BW}[source],
+            'kind': 'reservoir',
+            'region': 'oxford' if source == 'ea' else 'north-somerset' if source == 'bw' else 'sussex',
+            'operator': {'sew': 'South East Water', 'sw': 'Southern Water', 'bw': 'Bristol Water', 'ea': 'Thames Water · EA report'}[source],
+            'source_url': (previous_row.get('source_url', EA) if source == 'ea' and source in errors else {'sew': SEW, 'sw': SW, 'bw': BW, 'ea': FARMOOR_SOURCE}[source]),
             'availability_note': ('A separate Barrow storage percentage is not published on the monitored Bristol Water page.' if key == 'barrow' and not readings.get(key) else None),
-            'cadence': 'Dated supplier publication' if source in ('sew', 'bw') else 'Periodic open-data publication',
+            'cadence': 'Monthly Environment Agency report' if source == 'ea' else 'Dated supplier publication' if source in ('sew', 'bw') else 'Periodic open-data publication',
             'stale_after_days': 14 if source in ('sew', 'bw') else 45,
             'checked_at': checked,
             'last_success_at': previous_row.get('last_success_at') if source in errors else checked,
             'error': errors.get(source), 'history': history,
             'latest': history[-1] if history else None})
+    reservoirs.append({'id':'whitehorse', 'name':'White Horse Reservoir (Abingdon / SESRO)',
+        'area':'Oxfordshire · proposed project', 'region':'oxford', 'kind':'project',
+        'operator':'Thames Water project', 'source_url':PROJECT,
+        'availability_note':'Proposed reservoir, not in operation. See dated news for the planning position.',
+        'cadence':'Project updates only', 'checked_at':None, 'last_success_at':None,
+        'error':None, 'history':[], 'latest':None, 'stale_after_days':45})
     output = {'generated_at': checked, 'reservoirs': reservoirs}
     if 'news' in previous:
         output['news'] = previous['news']

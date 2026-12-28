@@ -17,12 +17,15 @@ from urllib.request import Request, urlopen
 ALIASES = {'arlington': ['arlington'], 'ardingly': ['ardingly'], 'bewl': ['bewl'],
            'darwell': ['darwell'], 'powdermill': ['powdermill', 'powder mill'],
            'weirwood': ['weirwood', 'weir wood'],
+           'farmoor':['farmoor'], 'whitehorse':['white horse reservoir','abingdon reservoir','south east strategic reservoir option','sesro'],
            'chewvalley':['chew valley'], 'blagdon':['blagdon lake','blagdon reservoir'],
            'cheddar':['cheddar reservoir'], 'barrow':['barrow reservoirs','barrow tanks','barrow gurney reservoirs']}
 HOSTS = {'www.southeastwater.co.uk', 'www.southernwater.co.uk', 'waterresources.southernwater.co.uk',
-         'www.dwi.gov.uk', 'www.gov.uk', 'news.google.com', 'www.bristolwater.co.uk'}
-GOOGLE_NAMES={'bewl':'Bewl Water','darwell':'Darwell reservoir','powdermill':'Powdermill reservoir','weirwood':'Weir Wood', 'chewvalley':'Chew Valley Lake','blagdon':'Blagdon Lake','cheddar':'Cheddar reservoir','barrow':'Barrow reservoirs'}
+         'www.dwi.gov.uk', 'www.gov.uk', 'news.google.com', 'www.bristolwater.co.uk','www.thames-sro.co.uk','thames-sro.co.uk','www.oxfordsailing.club'}
+GOOGLE_NAMES={'farmoor':'Farmoor reservoir','whitehorse':'White Horse Reservoir','bewl':'Bewl Water','darwell':'Darwell reservoir','powdermill':'Powdermill reservoir','weirwood':'Weir Wood', 'chewvalley':'Chew Valley Lake','blagdon':'Blagdon Lake','cheddar':'Cheddar reservoir','barrow':'Barrow reservoirs'}
 INDEXES = [
+ ('Thames Water reservoir project','https://www.thames-sro.co.uk/projects/white-horse-reservoir-previously-known-as-south-east-strategic-reservoir-option-sesro/',['whitehorse']),
+ ('Oxford Sailing Club news','https://www.oxfordsailing.club/news',['farmoor']),
  ('Bristol Water news','https://www.bristolwater.co.uk/news',['chewvalley','blagdon','cheddar','barrow']),
  ('Bristol Water updates','https://www.bristolwater.co.uk/our-blogs',['chewvalley','blagdon','cheddar','barrow']),
  ('South East Water news', 'https://www.southeastwater.co.uk/about/updates/news/', ['arlington','ardingly','bewl','weirwood']),
@@ -45,7 +48,7 @@ def match_reservoirs(text):
 
 def relevant_gov_title(title):
     # Reservoir names also occur in street addresses, company names and aircraft IDs.
-    return bool(match_reservoirs(title) and re.search(r'\b(reservoir|drought|spillway|embankment|water treatment|water supply)\b', title, re.I))
+    return bool(match_reservoirs(title) and re.search(r'\b(sesro|reservoir|drought|spillway|embankment|water treatment|water supply)\b', title, re.I))
 
 
 class Page(HTMLParser):
@@ -76,7 +79,9 @@ class Page(HTMLParser):
         if 'title' in self.stack:self.title.append(text)
         if self.anchor:self.anchor['text'].append(text)
     def fingerprint(self):
-        text=' '.join(self.main or self.parts)
+        text=' '.join(self.main)
+        # Some project sites put only their search dialog in <main>.
+        if len(text)<100:text=' '.join(self.parts)
         if len(text)<100: raise ValueError('Source returned too little readable content')
         return sha256(text.encode()).hexdigest()
 
@@ -152,7 +157,7 @@ def parse_google_rss(raw, key):
 
 def discover_google(key):
     name=GOOGLE_NAMES[key]
-    query=('("Weir Wood" OR Weirwood)' if key=='weirwood' else '"'+name+'"')+' when:7d'
+    query=('("Weir Wood" OR Weirwood)' if key=='weirwood' else '("White Horse Reservoir" OR "Abingdon reservoir" OR SESRO)' if key=='whitehorse' else '"'+name+'"')+' when:7d'
     url='https://news.google.com/rss/search?'+urlencode({'q':query,'hl':'en-GB','gl':'GB','ceid':'GB:en'})
     status={'publisher':'Google News · '+name,'url':url.replace('/rss/search?','/search?'), 'reservoirs':[key],'error':None}
     try:return status,parse_google_rss(fetch(url),key)
