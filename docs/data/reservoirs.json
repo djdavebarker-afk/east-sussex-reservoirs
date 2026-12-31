@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:19:17+00:00",
+  "generated_at": "2026-12-31T07:39:46+00:00",
   "reservoirs": [
     {
       "id": "arlington",
@@ -12,8 +12,8 @@
       "availability_note": null,
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -49,8 +49,8 @@
       "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -3074,8 +3074,8 @@
       "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -6099,8 +6099,8 @@
       "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -9124,8 +9124,8 @@
       "availability_note": null,
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -9161,8 +9161,8 @@
       "availability_note": null,
       "cadence": "Periodic open-data publication",
       "stale_after_days": 45,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -12186,8 +12186,8 @@
       "availability_note": null,
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -12211,8 +12211,8 @@
       "availability_note": null,
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -12236,8 +12236,8 @@
       "availability_note": null,
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -12261,8 +12261,8 @@
       "availability_note": "A separate Barrow storage percentage is not published on the monitored Bristol Water page.",
       "cadence": "Dated supplier publication",
       "stale_after_days": 14,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [],
       "latest": null
@@ -12278,8 +12278,8 @@
       "availability_note": null,
       "cadence": "Monthly Environment Agency report",
       "stale_after_days": 45,
-      "checked_at": "2026-12-30T19:19:17+00:00",
-      "last_success_at": "2026-12-30T19:19:17+00:00",
+      "checked_at": "2026-12-31T07:39:46+00:00",
+      "last_success_at": "2026-12-31T07:39:46+00:00",
       "error": null,
       "history": [
         {
@@ -12311,9 +12311,24 @@
     }
   ],
   "news": {
-    "checked_at": "2026-12-29T19:22:33+00:00",
+    "checked_at": "2026-12-31T07:39:50+00:00",
     "seed_digest": "a7211ea71ec5e48243f94494829b9f9ff6ac42c34f3efd7ccfe79fb14b8df1fb",
     "items": [
+      {
+        "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxON2xRY2FDaEozUmI4ZXBDOUUtd3VLLXdHdGw3VjRScExxbTNNaU5FV3dncVVqR3BQM3pqTFpsbTVVc3VfcWd3M2NXNDl1NjZ1MFVnQVEyOUJ3Z05RTnFvWUt1UENzbzlWazhOd0xoeDhyTFRtTlZBVXVjQnczLUczNlBzdy1UVzlwUjhvbk5fUWdJMzhBSUotRDdOemdrYmRYeEI1MUdjSm95dmdXWnJSYVEwbzhkMEFDM1dTTTRMeUc1bW5uSnF6cm0ta0FsR2Q0X25hQW0wTnVmX3BweTFFQm5ibjhZNWp5SDhGWVFMUFJ5aHhnZFAtTExlbDZuTnBSWlllNWhhdEhlcVIzSHRSQUNhQ0F5VGF4U3NGR2FaRXN1QVRBc2Rz",
+        "title": "Axbridge News: Cheddar Reservoir; fake \u00a320 notes; the hunt; pavement parking; airport drop-off fee; Churchill; planning news; fireworks on New Year; the Axbridge diary",
+        "reservoirs": [
+          "cheddar"
+        ],
+        "publisher": "Harry Mottram",
+        "published_at": "2026-12-30",
+        "kind": "news_report",
+        "category": "News report",
+        "id": "4b3ef5c8eb979c25",
+        "first_seen": "2026-12-31T07:39:50+00:00",
+        "last_seen": "2026-12-31T07:39:50+00:00",
+        "summary": null
+      },
       {
         "id": "whitehorse-planning",
         "title": "White Horse Reservoir application accepted for examination",
@@ -12327,12 +12342,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-27",
         "kind": "reviewed",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "error": null,
         "reviewed_hash": "f46b4c7fb234bb6e362259d3d0395544c85693ce76cb5f7e9d6006ddc1b7943b",
         "content_hash": "f46b4c7fb234bb6e362259d3d0395544c85693ce76cb5f7e9d6006ddc1b7943b",
         "review_needed": false,
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9oNmV2WHhfQzEtcU80OUw3bkI0VVFTZUJ5UTlMNWw5SkFsNlBUN3pyVWxqcTBKNURueHJ3VHdoX1ZYa0NLaWprcUg4TTBESFo5Y0R4djhGYVV6MkZvaW5OaFJiNnJYTUFUTE9LS2lUZw",
@@ -12362,12 +12377,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-22",
         "kind": "reviewed",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "error": null,
         "reviewed_hash": "5dd01cbcf818dd1569411bfcc1c946176079d99466cdd9926a31707d91640835",
         "content_hash": "5dd01cbcf818dd1569411bfcc1c946176079d99466cdd9926a31707d91640835",
         "review_needed": false,
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "id": "weirwood-rebuild",
@@ -12382,12 +12397,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "error": null,
         "reviewed_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "content_hash": "342f0876cf2d05b4156c1a18927e8e88708acf3bd468929c9330612eb12ada10",
         "review_needed": false,
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "id": "ardingly-embankment",
@@ -12402,12 +12417,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "error": null,
         "reviewed_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "content_hash": "b846c09d554cb764b48f8a23b7be781671d78404d3c0661b5be466e5d559567b",
         "review_needed": false,
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "id": "sussex-transfers",
@@ -12424,12 +12439,12 @@
         "published_at": null,
         "reviewed_at": "2026-12-02",
         "kind": "reviewed",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "error": null,
         "reviewed_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "content_hash": "09fc8a08e4adc2117b59fc86eaa1b28c63db04841ad3557a51cf1aa454c7f015",
         "review_needed": false,
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "url": "https://www.gov.uk/government/news/drought-permit-granted-to-help-ardingly-reservoir/",
@@ -12458,7 +12473,7 @@
         "kind": "discovered",
         "category": "Official link",
         "first_seen": "2026-12-28T15:03:11+00:00",
-        "last_seen": "2026-12-29T19:22:33+00:00",
+        "last_seen": "2026-12-31T07:39:50+00:00",
         "summary": null
       },
       {
@@ -12473,7 +12488,7 @@
         "kind": "discovered",
         "category": "Official link",
         "first_seen": "2026-12-02T20:24:43+00:00",
-        "last_seen": "2026-12-29T19:22:33+00:00",
+        "last_seen": "2026-12-31T07:39:50+00:00",
         "summary": null
       }
     ],
@@ -12485,8 +12500,8 @@
           "whitehorse"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Oxford Sailing Club news",
@@ -12495,8 +12510,8 @@
           "farmoor"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Bristol Water news",
@@ -12508,8 +12523,8 @@
           "barrow"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Bristol Water updates",
@@ -12521,8 +12536,8 @@
           "barrow"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "South East Water news",
@@ -12534,8 +12549,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "South East Water works",
@@ -12547,8 +12562,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Southern Water news",
@@ -12560,7 +12575,7 @@
           "weirwood"
         ],
         "error": "HTTP Error 403: Forbidden",
-        "checked_at": "2026-12-29T19:22:33+00:00",
+        "checked_at": "2026-12-31T07:39:50+00:00",
         "last_success_at": null
       },
       {
@@ -12573,8 +12588,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 arlington",
@@ -12583,8 +12598,8 @@
           "arlington"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 ardingly",
@@ -12593,8 +12608,8 @@
           "ardingly"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 bewl",
@@ -12603,8 +12618,8 @@
           "bewl"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 darwell",
@@ -12613,8 +12628,8 @@
           "darwell"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 powdermill",
@@ -12623,8 +12638,8 @@
           "powdermill"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 weirwood",
@@ -12633,8 +12648,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 farmoor",
@@ -12643,8 +12658,8 @@
           "farmoor"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 whitehorse",
@@ -12653,8 +12668,8 @@
           "whitehorse"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 chewvalley",
@@ -12663,8 +12678,8 @@
           "chewvalley"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 blagdon",
@@ -12673,8 +12688,8 @@
           "blagdon"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 cheddar",
@@ -12683,8 +12698,8 @@
           "cheddar"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "GOV.UK \u00b7 barrow",
@@ -12693,8 +12708,8 @@
           "barrow"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Farmoor reservoir",
@@ -12703,8 +12718,8 @@
           "farmoor"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 White Horse Reservoir",
@@ -12713,8 +12728,8 @@
           "whitehorse"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Bewl Water",
@@ -12723,8 +12738,8 @@
           "bewl"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Darwell reservoir",
@@ -12733,8 +12748,8 @@
           "darwell"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Powdermill reservoir",
@@ -12743,8 +12758,8 @@
           "powdermill"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Weir Wood",
@@ -12753,8 +12768,8 @@
           "weirwood"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Chew Valley Lake",
@@ -12763,8 +12778,8 @@
           "chewvalley"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Blagdon Lake",
@@ -12773,8 +12788,8 @@
           "blagdon"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Cheddar reservoir",
@@ -12783,8 +12798,8 @@
           "cheddar"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       },
       {
         "publisher": "Google News \u00b7 Barrow reservoirs",
@@ -12793,8 +12808,8 @@
           "barrow"
         ],
         "error": null,
-        "checked_at": "2026-12-29T19:22:33+00:00",
-        "last_success_at": "2026-12-29T19:22:33+00:00"
+        "checked_at": "2026-12-31T07:39:50+00:00",
+        "last_success_at": "2026-12-31T07:39:50+00:00"
       }
     ],
     "error_count": 1
